@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 3: Teenagers — Being a Teen</title>
+  <meta name="description" content="English classroom presentation deck: Unit 3 Teenagers — Being a Teen, featuring an interactive 3D backpack stage, school life, clubs, pressure, and healthy habits.">
+  <meta property="og:title" content="Unit 3: Teenagers — Being a Teen">
+  <meta property="og:description" content="Interactive editorial presentation deck with 3D GLB/procedural backpack showcase, exploring school life, teen pressure, healthy habits, and compound/complex sentences.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&subset=vietnamese&display=swap" rel="stylesheet">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="ai_studio_code.css">
+</head>
+<body>
+  <a class="skip-link" href="#hero">Skip to presentation</a>
+
+  <!-- Scroll-linked 2.5D Canvas Stage + Lightweight Ambient Fallback -->
+  <div id="stage-backdrop" class="stage-backdrop" aria-hidden="true">
+    <div class="stage-fallback"></div>
+    <canvas id="stage-canvas" class="stage-canvas"></canvas>
+    <div class="ambient-stage-lights">
+      <div class="ambient-orb ambient-orb-a"></div>
+      <div class="ambient-orb ambient-orb-b"></div>
+    </div>
+    <div class="stage-scrim"></div>
+  </div>
+
+  <!-- Fixed slim Chapter HUD (progress bar + quick jump + FX toggle + Fullscreen) -->
+  <header id="chapter-hud" class="chapter-hud" aria-label="Presentation chapter progress">
+    <div class="hud-readout" aria-live="off">
+      <span id="hud-counter" class="hud-counter">01 / 05</span>
+      <span id="hud-title" class="hud-title">Being a Teen</span>
+    </div>
+
+    <nav class="hud-segments" aria-label="Chapter quick jump">
+      <button type="button" class="hud-seg is-active" data-jump="0" style="--seg-weight: 30; --seg-color: #FFD43B;" aria-label="Jump to Section 1: Being a Teen (0:30)" aria-current="step">
+        <span class="hud-seg-track"><span class="hud-seg-fill"></span></span>
+        <span class="hud-seg-tip">01 · Being a Teen</span>
+      </button>
+      <button type="button" class="hud-seg" data-jump="1" style="--seg-weight: 60; --seg-color: #2563EB;" aria-label="Jump to Section 2: School Life &amp; Clubs (1:00)">
+        <span class="hud-seg-track"><span class="hud-seg-fill"></span></span>
+        <span class="hud-seg-tip">02 · School Life</span>
+      </button>
+      <button type="button" class="hud-seg" data-jump="2" style="--seg-weight: 70; --seg-color: #FF6B9D;" aria-label="Jump to Section 3: Under Pressure (1:10)">
+        <span class="hud-seg-track"><span class="hud-seg-fill"></span></span>
+        <span class="hud-seg-tip">03 · Under Pressure</span>
+      </button>
+      <button type="button" class="hud-seg" data-jump="3" style="--seg-weight: 75; --seg-color: #0D9488;" aria-label="Jump to Section 4: Healthy Habits (1:15)">
+        <span class="hud-seg-track"><span class="hud-seg-fill"></span></span>
+        <span class="hud-seg-tip">04 · Healthy Habits</span>
+      </button>
+      <button type="button" class="hud-seg" data-jump="4" style="--seg-weight: 35; --seg-color: #4F46E5;" aria-label="Jump to Section 5: Your Turn (0:35)">
+        <span class="hud-seg-track"><span class="hud-seg-fill"></span></span>
+        <span class="hud-seg-tip">05 · Your Turn</span>
+      </button>
+    </nav>
+
+    <div class="hud-actions">
+      <button type="button" id="btn-fx-toggle" class="hud-ctrl-btn hud-fx-btn" aria-pressed="false" aria-label="Toggle reduced visual effects (shortcut M)" title="Presentation Lite FX (M)">
+        <svg class="ctrl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/>
+        </svg>
+        <span id="fx-label" class="hud-ctrl-label">FX On</span>
+      </button>
+
+      <button type="button" id="btn-fullscreen" class="hud-ctrl-btn" aria-pressed="false" aria-label="Toggle fullscreen (shortcut F)" title="Fullscreen (F)">
+        <svg class="ctrl-icon icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+        </svg>
+        <svg class="ctrl-icon icon-compress" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/>
+        </svg>
+        <span id="fs-label" class="hud-ctrl-label">Full</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Edit Mode corner pill (hidden until Edit Mode is active) -->
+  <div id="edit-pill" class="edit-pill" role="region" aria-label="Edit mode controls" hidden>
+    <span class="edit-pill-status">
+      <span class="edit-dot" aria-hidden="true"></span>
+      <span>Editing</span>
+    </span>
+    <span class="edit-pill-sep" aria-hidden="true">·</span>
+    <button type="button" id="btn-reset" class="pill-btn pill-btn-reset">Reset</button>
+    <button type="button" id="btn-done" class="pill-btn pill-btn-done">Done</button>
+  </div>
+
+  <!-- Screen reader live region for Edit Mode, Fullscreen, FX & 3D announcements -->
+  <div id="sr-announce" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Right-side compact dot navigation -->
+  <nav class="section-dots" aria-label="Presentation sections">
+    <a href="#hero" class="dot is-active" data-target="hero" aria-label="Section 1: Being a Teen" aria-current="true">
+      <span class="dot-label">01 · Being a Teen</span>
+    </a>
+    <a href="#school" class="dot" data-target="school" aria-label="Section 2: School Life and Clubs">
+      <span class="dot-label">02 · School Life</span>
+    </a>
+    <a href="#pressure" class="dot" data-target="pressure" aria-label="Section 3: Under Pressure">
+      <span class="dot-label">03 · Under Pressure</span>
+    </a>
+    <a href="#coping" class="dot" data-target="coping" aria-label="Section 4: Healthy Habits">
+      <span class="dot-label">04 · Healthy Habits</span>
+    </a>
+    <a href="#wrap" class="dot" data-target="wrap" aria-label="Section 5: Your Turn">
+      <span class="dot-label">05 · Your Turn</span>
+    </a>
+  </nav>
+
+  <!-- Compact bottom-left keyboard hint (auto-dims when idle) -->
+  <div id="kbd-hint" class="kbd-hint" aria-hidden="true">
+    <span>↑↓ / Space</span>
+    <span class="kbd-sep">·</span>
+    <span>E edit</span>
+    <span class="kbd-sep">·</span>
+    <span>M FX</span>
+    <span class="kbd-sep">·</span>
+    <span>F Full</span>
+  </div>
+
+  <main id="deck">
+    <!-- SECTION 0: INTRO BACKPACK (96 frames / assets/tram-frames/ kept 100% intact) -->
+    <section id="intro-backpack" class="intro-backpack" aria-label="Backpack opening intro">
+      <div class="intro-backpack-sticky">
+        <div class="intro-poster-bg" aria-hidden="true"></div>
+        <canvas id="tram-canvas" aria-label="3D scroll animation"></canvas>
+        <div class="intro-scrim" aria-hidden="true"></div>
+        <div class="intro-overlay">
+          <span class="backpack-tag">Unit 3 · Pack</span>
+          <p class="backpack-title">Open the bag, start the talk</p>
+          <p class="backpack-sub">Scroll down to unpack the scene, or jump right into slide 01.</p>
+          <div class="backpack-items">
+            <span class="pack-chip">Notes</span>
+            <span class="pack-chip">Clubs</span>
+            <span class="pack-chip">Mindset</span>
+          </div>
+          <a href="#hero" class="intro-skip">Enter 01 / 05 ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Synchronized 2-column stage: 5 Bento Slides + Persistent Interactive 3D Backpack -->
+    <div class="deck-stage-layout">
+      <div class="deck-slides-col">
+        <!-- SECTION 1: HERO -->
+        <section id="hero" class="slide slide-hero" data-index="0" data-mode="orbit" aria-labelledby="hero-title">
+          <div class="slide-bg-shape slide-bg-shape-hero" data-parallax-y="100" data-parallax-rot="20" aria-hidden="true"></div>
+          <div class="slide-inner">
+            <header class="slide-meta">
+              <span class="meta-unit">Unit 3 · Teenagers</span>
+              <span class="meta-time" aria-label="Slide 1 of 5, target time 30 seconds">01 / 05 · 0:30</span>
+            </header>
+
+            <div class="bento-hero">
+              <article class="bento-panel bento-hero-main tilt-surface">
+                <div class="slide-heading-row">
+                  <h1 id="hero-title" class="editable hero-title" data-edit-id="hero-title">Being a Teen</h1>
+                  <span class="stage-index" aria-hidden="true">01</span>
+                </div>
+                <p class="editable hero-hook" data-edit-id="hero-hook">
+                  What is the best—and hardest—part of being a teenager today?
+                </p>
+                <p class="hero-speaker">
+                  <span class="speaker-prefix">Presented by</span>
+                  <!-- ĐỔI TÊN Ở ĐÂY -->
+                  <span class="editable speaker-name" data-edit-id="hero-speaker">[Name]</span>
+                </p>
+              </article>
+
+              <aside class="hero-stage-card bento-panel tilt-surface" aria-label="Presentation roadmap: 4 minutes 30 seconds total">
+                <div class="stage-card-head">
+                  <span class="stage-card-kicker">Talk Map</span>
+                  <span class="stage-card-total">4:30</span>
+                </div>
+                <div class="pacing-bar" aria-hidden="true">
+                  <span class="pace-seg pace-1" style="flex: 30"></span>
+                  <span class="pace-seg pace-2" style="flex: 60"></span>
+                  <span class="pace-seg pace-3" style="flex: 70"></span>
+                  <span class="pace-seg pace-4" style="flex: 75"></span>
+                  <span class="pace-seg pace-5" style="flex: 35"></span>
+                </div>
+                <ol class="stage-roadmap">
+                  <li><a href="#hero" data-jump="0"><span class="rm-num">01</span><span class="rm-name">Being a Teen</span><span class="rm-time">0:30</span></a></li>
+                  <li><a href="#school" data-jump="1"><span class="rm-num">02</span><span class="rm-name">School &amp; Clubs</span><span class="rm-time">1:00</span></a></li>
+                  <li><a href="#pressure" data-jump="2"><span class="rm-num">03</span><span class="rm-name">Under Pressure</span><span class="rm-time">1:10</span></a></li>
+                  <li><a href="#coping" data-jump="3"><span class="rm-num">04</span><span class="rm-name">Healthy Habits</span><span class="rm-time">1:15</span></a></li>
+                  <li><a href="#wrap" data-jump="4"><span class="rm-num">05</span><span class="rm-name">Your Turn</span><span class="rm-time">0:35</span></a></li>
+                </ol>
+              </aside>
+            </div>
+
+            <aside class="grammar-box" aria-label="Grammar example: Compound sentence">
+              <span class="grammar-tag">Compound</span>
+              <p class="editable grammar-sentence" data-edit-id="hero-grammar" data-edit-type="html">
+                Being a teen is exciting, <span class="connector">but</span> it is not always easy.
+              </p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- SECTION 2: SCHOOL LIFE & CLUBS -->
+        <section id="school" class="slide slide-school" data-index="1" data-mode="explode" aria-labelledby="school-title">
+          <div class="slide-bg-shape slide-bg-shape-school" data-parallax-y="80" data-parallax-rot="-16" aria-hidden="true"></div>
+          <div class="slide-inner">
+            <header class="slide-meta">
+              <span class="meta-unit">Section 2 · School</span>
+              <span class="meta-time" aria-label="Slide 2 of 5, target time 1 minute">02 / 05 · 1:00</span>
+            </header>
+
+            <div class="slide-heading-row">
+              <h2 id="school-title" class="editable slide-title" data-edit-id="school-title">School Life &amp; Clubs</h2>
+              <span class="stage-index" aria-hidden="true">02</span>
+            </div>
+
+            <div class="bento-grid bento-grid-school">
+              <article class="card tilt-surface area-side-a">
+                <div class="card-head">
+                  <div class="card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                    </svg>
+                  </div>
+                  <span class="card-num" aria-hidden="true">Daily Study</span>
+                </div>
+                <h3 class="editable card-title" data-edit-id="school-c1-title">Lessons</h3>
+                <p class="editable card-text" data-edit-id="school-c1-text">We study many subjects each week and learn useful skills.</p>
+              </article>
+
+              <article class="card card-anchor tilt-surface area-hero">
+                <div class="card-head">
+                  <div class="card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="9"/>
+                      <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                      <line x1="9" y1="9" x2="9.01" y2="9"/>
+                      <line x1="15" y1="9" x2="15.01" y2="9"/>
+                    </svg>
+                  </div>
+                  <span class="card-anchor-label">Focus Idea</span>
+                </div>
+                <h3 class="editable card-title card-title-lg" data-edit-id="school-c2-title">Clubs</h3>
+                <p class="editable card-text card-text-lg" data-edit-id="school-c2-text">Language, arts and crafts clubs help us practice and share hobbies.</p>
+                <div class="anchor-foot" aria-hidden="true">
+                  <span>Language</span>
+                  <span>·</span>
+                  <span>Arts</span>
+                  <span>·</span>
+                  <span>Crafts</span>
+                </div>
+              </article>
+
+              <article class="card tilt-surface area-side-b">
+                <div class="card-head">
+                  <div class="card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                      <circle cx="9" cy="7" r="4"/>
+                      <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                  </div>
+                  <span class="card-num" aria-hidden="true">Community</span>
+                </div>
+                <h3 class="editable card-title" data-edit-id="school-c3-title">Friends</h3>
+                <p class="editable card-text" data-edit-id="school-c3-text">Classmates and club members support us and make school fun.</p>
+              </article>
+            </div>
+
+            <aside class="grammar-box" aria-label="Grammar example: Complex sentence">
+              <span class="grammar-tag">Complex</span>
+              <p class="editable grammar-sentence" data-edit-id="school-grammar" data-edit-type="html">
+                I join a club <span class="connector">because</span> I want to make new friends.
+              </p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- SECTION 3: UNDER PRESSURE -->
+        <section id="pressure" class="slide slide-pressure" data-index="2" data-mode="pulse" aria-labelledby="pressure-title">
+          <div class="slide-bg-shape slide-bg-shape-pressure" data-parallax-y="86" data-parallax-rot="18" aria-hidden="true"></div>
+          <div class="slide-inner">
+            <header class="slide-meta">
+              <span class="meta-unit">Section 3 · Challenges</span>
+              <span class="meta-time" aria-label="Slide 3 of 5, target time 1 minute 10 seconds">03 / 05 · 1:10</span>
+            </header>
+
+            <div class="slide-heading-row">
+              <h2 id="pressure-title" class="editable slide-title" data-edit-id="pressure-title">Under Pressure</h2>
+              <span class="stage-index" aria-hidden="true">03</span>
+            </div>
+
+            <div class="bento-grid bento-grid-pressure">
+              <article class="card card-anchor tilt-surface area-hero">
+                <div class="card-head">
+                  <div class="card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                      <polyline points="14 2 14 8 20 8"/>
+                      <line x1="9" y1="15" x2="15" y2="15"/>
+                      <line x1="9" y1="11" x2="13" y2="11"/>
+                    </svg>
+                  </div>
+                  <span class="card-anchor-label">Main Source</span>
+                </div>
+                <h3 class="editable card-title card-title-lg" data-edit-id="pressure-c1-title">Grades</h3>
+                <p class="editable card-text card-text-lg" data-edit-id="pressure-c1-text">Too many tests and homework make us feel tired and stressed.</p>
+                <div class="anchor-foot" aria-hidden="true">
+                  <span>Tests</span>
+                  <span>·</span>
+                  <span>Homework</span>
+                  <span>·</span>
+                  <span>Deadlines</span>
+                </div>
+              </article>
+
+              <article class="card tilt-surface area-side-a">
+                <div class="card-head">
+                  <div class="card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                    </svg>
+                  </div>
+                  <span class="card-num" aria-hidden="true">Family &amp; School</span>
+                </div>
+                <h3 class="editable card-title" data-edit-id="pressure-c2-title">Expectations</h3>
+                <p class="editable card-text" data-edit-id="pressure-c2-text">Parents and teachers expect high results, so we worry about failing.</p>
+              </article>
+
+              <article class="card tilt-surface area-side-b">
+                <div class="card-head">
+                  <div class="card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+                      <line x1="12" y1="18" x2="12.01" y2="18"/>
+                    </svg>
+                  </div>
+                  <span class="card-num" aria-hidden="true">Online Life</span>
+                </div>
+                <h3 class="editable card-title" data-edit-id="pressure-c3-title">Social Media</h3>
+                <p class="editable card-text" data-edit-id="pressure-c3-text">We spend hours online and compare our lives with others.</p>
+              </article>
+            </div>
+
+            <aside class="grammar-box" aria-label="Grammar example: Complex sentence">
+              <span class="grammar-tag">Complex</span>
+              <p class="editable grammar-sentence" data-edit-id="pressure-grammar" data-edit-type="html">
+                <span class="connector">When</span> we have many tests, we feel stressed.
+              </p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- SECTION 4: HEALTHY HABITS -->
+        <section id="coping" class="slide slide-coping" data-index="3" data-mode="float" aria-labelledby="coping-title">
+          <div class="slide-bg-shape slide-bg-shape-coping" data-parallax-y="82" data-parallax-rot="-16" aria-hidden="true"></div>
+          <div class="slide-inner">
+            <header class="slide-meta">
+              <span class="meta-unit">Section 4 · Solutions</span>
+              <span class="meta-time" aria-label="Slide 4 of 5, target time 1 minute 15 seconds">04 / 05 · 1:15</span>
+            </header>
+
+            <div class="slide-heading-row">
+              <h2 id="coping-title" class="editable slide-title" data-edit-id="coping-title">Healthy Habits</h2>
+              <span class="stage-index" aria-hidden="true">04</span>
+            </div>
+
+            <div class="bento-grid bento-grid-coping">
+              <article class="card card-anchor card-wide tilt-surface area-wide">
+                <div class="card-wide-head">
+                  <div class="card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"/>
+                      <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="card-anchor-label">Key Habit</span>
+                    <h3 class="editable card-title card-title-lg" data-edit-id="coping-c1-title">Manage Time</h3>
+                  </div>
+                </div>
+                <p class="editable card-text card-text-lg card-wide-copy" data-edit-id="coping-c1-text">Make a simple study plan so you finish early and rest.</p>
+              </article>
+
+              <article class="card tilt-surface area-half-a">
+                <div class="card-head">
+                  <div class="card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                    </svg>
+                  </div>
+                  <span class="card-num" aria-hidden="true">Support</span>
+                </div>
+                <h3 class="editable card-title" data-edit-id="coping-c2-title">Talk to Others</h3>
+                <p class="editable card-text" data-edit-id="coping-c2-text">Share your feelings with parents, teachers, or a close friend.</p>
+              </article>
+
+              <article class="card tilt-surface area-half-b">
+                <div class="card-head">
+                  <div class="card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                  </div>
+                  <span class="card-num" aria-hidden="true">Recharge</span>
+                </div>
+                <h3 class="editable card-title" data-edit-id="coping-c3-title">Sports &amp; Hobbies</h3>
+                <p class="editable card-text" data-edit-id="coping-c3-text">Play sports, listen to music, or draw to refresh your mind.</p>
+              </article>
+            </div>
+
+            <aside class="grammar-box" aria-label="Grammar example: Compound sentence">
+              <span class="grammar-tag">Compound</span>
+              <p class="editable grammar-sentence" data-edit-id="coping-grammar" data-edit-type="html">
+                I make a plan, <span class="connector">so</span> I have time to relax.
+              </p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- SECTION 5: WRAP / YOUR TURN -->
+        <section id="wrap" class="slide slide-wrap" data-index="4" data-mode="spin" aria-labelledby="wrap-title">
+          <div class="slide-bg-shape slide-bg-shape-wrap" data-parallax-y="-72" data-parallax-rot="20" aria-hidden="true"></div>
+          <div class="slide-inner">
+            <header class="slide-meta">
+              <span class="meta-unit">Section 5 · Wrap-up</span>
+              <span class="meta-time" aria-label="Slide 5 of 5, target time 35 seconds">05 / 05 · 0:35</span>
+            </header>
+
+            <div class="slide-heading-row">
+              <h2 id="wrap-title" class="editable slide-title" data-edit-id="wrap-title">Your Turn</h2>
+              <span class="stage-index" aria-hidden="true">05</span>
+            </div>
+
+            <div class="bento-grid bento-grid-wrap">
+              <article class="card card-anchor tilt-surface wrap-card wrap-card-question">
+                <span class="wrap-kicker">Question for you</span>
+                <p class="editable wrap-text wrap-text-lg" data-edit-id="wrap-question">
+                  What is one healthy habit you use when you feel stressed?
+                </p>
+              </article>
+
+              <article class="card tilt-surface wrap-card wrap-card-takeaway">
+                <span class="wrap-kicker wrap-kicker-muted">Key takeaway</span>
+                <p class="editable wrap-text" data-edit-id="wrap-takeaway">
+                  You do not have to handle school stress all alone.
+                </p>
+              </article>
+            </div>
+
+            <p class="editable wrap-thanks" data-edit-id="wrap-thanks">
+              Thank you for listening!
+            </p>
+
+            <aside class="grammar-box" aria-label="Grammar example: Complex sentence">
+              <span class="grammar-tag">Complex</span>
+              <p class="editable grammar-sentence" data-edit-id="wrap-grammar" data-edit-type="html">
+                <span class="connector">Although</span> we have pressure, we can ask for help.
+              </p>
+            </aside>
+          </div>
+        </section>
+      </div>
+
+      <!-- Sticky Interactive 3D Backpack Stage (GLB + Procedural 3D + 2D Canvas Fallback) -->
+      <aside id="deck-3d-aside" class="deck-3d-aside" aria-label="Interactive 3D teen backpack stage">
+        <div class="stage3d-card">
+          <div class="stage3d-head">
+            <span class="stage3d-kicker">3D Pack</span>
+            <span id="glb-status" class="status-note">Procedural 3D ready</span>
+          </div>
+          <div class="canvas-shell">
+            <canvas id="glb-canvas" aria-label="Interactive 3D backpack model. Drag to rotate."></canvas>
+            <span class="canvas-drag-hint" aria-hidden="true">Drag to rotate</span>
+          </div>
+          <div class="anim-bar" role="group" aria-label="3D motion modes">
+            <button type="button" class="anim-btn is-active" data-anim="orbit">Orbit</button>
+            <button type="button" class="anim-btn" data-anim="float">Float</button>
+            <button type="button" class="anim-btn" data-anim="pulse">Pulse</button>
+            <button type="button" class="anim-btn" data-anim="explode">Explode</button>
+            <button type="button" class="anim-btn" data-anim="spin">Spin</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

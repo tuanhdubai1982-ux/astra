@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+assets/models/
+.agents/
+findstr
+powershell
+"t.dispose())"
+"tick(performance.now()))"
